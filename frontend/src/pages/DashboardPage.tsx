@@ -101,12 +101,14 @@ export default function DashboardPage({
     onSignOut();
   }
 
+  const today = new Date();
+
   const formattedDate = new Intl.DateTimeFormat("en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
     year: "numeric",
-  }).format(new Date());
+  }).format(today);
 
   const firstName = userName.trim().split(/\s+/)[0] || "there";
 
@@ -126,23 +128,32 @@ export default function DashboardPage({
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-w-0 outline-none"
+          className="min-w-0"
         >
           {currentView === "accounts" && (
             <>
-              <div className="mb-7">
-                <p className="text-sm font-semibold text-slate-500">
+              <section
+                className="mb-7"
+                aria-labelledby="dashboard-welcome-heading"
+              >
+                <time
+                  dateTime={today.toISOString()}
+                  className="text-sm font-semibold text-slate-500"
+                >
                   {formattedDate}
-                </p>
+                </time>
 
-                <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
+                <h1
+                  id="dashboard-welcome-heading"
+                  className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl"
+                >
                   Welcome, {firstName}
                 </h1>
 
                 <p className="mt-2 text-slate-600">
                   Here's a snapshot of your finances.
                 </p>
-              </div>
+              </section>
 
               <AccountsView
                 accounts={accounts}

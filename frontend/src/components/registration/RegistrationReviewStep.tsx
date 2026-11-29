@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 type RegistrationReviewStepProps = {
   firstName: string;
   lastName: string;
@@ -19,6 +21,8 @@ export default function RegistrationReviewStep({
   onEditStep,
   disabled = false,
 }: RegistrationReviewStepProps) {
+  const id = useId();
+
   const sectionClassName =
     "rounded-xl border border-gray-200 p-4";
 
@@ -53,14 +57,13 @@ export default function RegistrationReviewStep({
 
   return (
     <div className="space-y-6">
-      {/* Personal details */}
       <section
-        aria-labelledby="review-personal-heading"
+        aria-labelledby={`${id}-personal-heading`}
         className={sectionClassName}
       >
         <div className="mb-4 flex items-center justify-between gap-3">
           <h3
-            id="review-personal-heading"
+            id={`${id}-personal-heading`}
             className={headingClassName}
           >
             Personal details
@@ -84,14 +87,13 @@ export default function RegistrationReviewStep({
         </dl>
       </section>
 
-      {/* Contact information */}
       <section
-        aria-labelledby="review-contact-heading"
+        aria-labelledby={`${id}-contact-heading`}
         className={sectionClassName}
       >
         <div className="mb-4 flex items-center justify-between gap-3">
           <h3
-            id="review-contact-heading"
+            id={`${id}-contact-heading`}
             className={headingClassName}
           >
             Contact information
@@ -115,14 +117,13 @@ export default function RegistrationReviewStep({
         </dl>
       </section>
 
-      {/* Security information */}
       <section
-        aria-labelledby="review-security-heading"
+        aria-labelledby={`${id}-security-heading`}
         className={sectionClassName}
       >
         <div className="mb-4 flex items-center justify-between gap-3">
           <h3
-            id="review-security-heading"
+            id={`${id}-security-heading`}
             className={headingClassName}
           >
             Security
@@ -148,7 +149,6 @@ export default function RegistrationReviewStep({
         </p>
       </section>
 
-      {/* Final confirmation */}
       <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
         <p className="text-sm leading-6 text-gray-700">
           Please review your information before continuing. By

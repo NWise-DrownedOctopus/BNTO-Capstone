@@ -24,7 +24,7 @@ export default function AuthLayout({
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex w-full flex-1 items-center justify-center px-4 py-10 focus:outline-none sm:px-6 lg:px-8"
+        className="flex w-full flex-1 items-center justify-center px-4 py-10 sm:px-6 lg:px-8"
       >
         <div className={`w-full max-w-2xl ${className}`.trim()}>
           {(title || subtitle) && (
@@ -46,9 +46,9 @@ export default function AuthLayout({
           {children}
 
           {footerContent && (
-            <div className="mt-6 text-center text-sm text-slate-600">
+            <footer className="mt-6 text-center text-sm text-slate-600">
               {footerContent}
-            </div>
+            </footer>
           )}
         </div>
       </main>

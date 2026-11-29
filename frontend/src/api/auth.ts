@@ -27,12 +27,12 @@ export interface LoginResponse {
 }
 
 export class AuthApiError extends Error {
-  status: number;
-
-  constructor(message: string, status: number) {
+  constructor(
+    message: string,
+    public readonly status: number,
+  ) {
     super(message);
     this.name = "AuthApiError";
-    this.status = status;
   }
 }
 
@@ -110,7 +110,8 @@ async function postAuthRequest(
     );
   }
 
-  const fallback = endpoint === "register" ? "Registration failed" : "Login failed";
+  const fallback =
+    endpoint === "register" ? "Registration failed" : "Login failed";
 
   if (!response.ok) {
     throw new AuthApiError(
@@ -124,7 +125,9 @@ async function postAuthRequest(
   try {
     data = await response.json();
   } catch {
-    throw new Error("The server returned an invalid response. Please try again.");
+    throw new Error(
+      "The server returned an invalid response. Please try again.",
+    );
   }
 
   if (!isRecord(data)) {
@@ -173,6 +176,7 @@ export async function loginUser(
     );
   }
 
+  // The backend returns "token"; the frontend exposes it as "accessToken".
   return {
     accessToken: data.token,
     tokenType: data.tokenType,

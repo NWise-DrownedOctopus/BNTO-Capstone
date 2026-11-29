@@ -37,7 +37,7 @@ export default function RegistrationSteps({
                 }}
                 className={[
                   "flex w-full items-center gap-3 rounded-lg px-3 py-3",
-                  "text-left text-sm transition-colors",
+                  "text-left text-sm transition-colors motion-reduce:transition-none",
                   "focus-visible:outline-none focus-visible:ring-2",
                   "focus-visible:ring-slate-900 focus-visible:ring-offset-2",
                   isCurrent

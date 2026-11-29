@@ -18,7 +18,12 @@ export default function LoadingIndicator({
   const sizeClasses = SIZE_CLASSES[size] ?? SIZE_CLASSES.medium;
 
   const indicator = (
-    <div role="status" className="flex items-center gap-3">
+    <div
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      className="flex items-center gap-3"
+    >
       <span
         className={`inline-block shrink-0 animate-spin rounded-full border-slate-200 border-t-blue-700 motion-reduce:animate-none ${sizeClasses}`}
         aria-hidden="true"

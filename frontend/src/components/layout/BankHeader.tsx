@@ -34,7 +34,7 @@ export default function BankHeader({
             strokeWidth={1.8}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-5 w-5 text-green-700"
+            className="h-5 w-5 shrink-0 text-green-700"
             aria-hidden="true"
             focusable="false"
           >

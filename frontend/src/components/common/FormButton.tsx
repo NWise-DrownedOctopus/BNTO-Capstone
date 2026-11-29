@@ -47,23 +47,32 @@ export default function FormButton({
     .join(" ");
 
   return (
-    <button
-      {...buttonProps}
-      type={type}
-      disabled={isDisabled}
-      aria-busy={loading || undefined}
-      className={classes}
-    >
-      {loading && (
-        <span
-          className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none"
-          aria-hidden="true"
-        />
-      )}
+    <>
+      <button
+        {...buttonProps}
+        type={type}
+        disabled={isDisabled}
+        aria-busy={loading || undefined}
+        className={classes}
+      >
+        {loading && (
+          <span
+            className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none"
+            aria-hidden="true"
+          />
+        )}
 
-      <span aria-live="polite" aria-atomic="true">
-        {loading ? loadingText : children}
+        <span>{loading ? loadingText : children}</span>
+      </button>
+
+      <span
+        className="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {loading ? loadingText : ""}
       </span>
-    </button>
+    </>
   );
 }

@@ -23,7 +23,6 @@ function formatDate(date: string): {
     return { display: "Date unavailable" };
   }
 
-  // Relative dates are display labels, not actual calendar dates.
   if (/^(today|yesterday)$/i.test(normalizedDate)) {
     return {
       display:
@@ -32,12 +31,10 @@ function formatDate(date: string): {
     };
   }
 
-  // Preserve month/day labels without inventing a year.
   if (/^[A-Za-z]{3,9}\s+\d{1,2}$/.test(normalizedDate)) {
     return { display: normalizedDate };
   }
 
-  // Validate ISO date-only values without timezone-related date shifts.
   if (/^\d{4}-\d{2}-\d{2}$/.test(normalizedDate)) {
     const [year, month, day] = normalizedDate.split("-").map(Number);
     const parsedDate = new Date(Date.UTC(year, month - 1, day));
@@ -62,7 +59,6 @@ function formatDate(date: string): {
     };
   }
 
-  // Handle other parseable date formats, including ISO timestamps.
   const parsedDate = new Date(normalizedDate);
 
   if (Number.isNaN(parsedDate.getTime())) {
@@ -90,7 +86,7 @@ export default function RecentTransactions({
       aria-labelledby={headingId}
       className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
     >
-      <div className="border-b border-slate-200 px-5 py-4">
+      <header className="border-b border-slate-200 px-5 py-4">
         <h2
           id={headingId}
           className="text-lg font-semibold text-slate-900"
@@ -108,7 +104,7 @@ export default function RecentTransactions({
             account activity.
           </p>
         )}
-      </div>
+      </header>
 
       {transactions.length === 0 ? (
         <p className="px-5 py-8 text-sm text-slate-600" role="status">
@@ -129,8 +125,6 @@ export default function RecentTransactions({
 
             const formattedDate = formatDate(transaction.date);
 
-            // Replace this composite key with a backend transaction ID
-            // when one becomes available.
             const transactionKey = [
               transaction.merchant,
               transaction.date,
@@ -145,12 +139,12 @@ export default function RecentTransactions({
                 className="flex flex-wrap items-center justify-between gap-4 px-5 py-4"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div
+                  <span
                     className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-slate-700"
                     aria-hidden="true"
                   >
                     {transaction.initials || "?"}
-                  </div>
+                  </span>
 
                   <div className="min-w-0">
                     <p className="truncate font-medium text-slate-900">
@@ -161,12 +155,18 @@ export default function RecentTransactions({
                       {transaction.category || "Uncategorized"}
                     </p>
 
-                    <time
-                      className="mt-1 block text-xs text-slate-500"
-                      dateTime={formattedDate.dateTime}
-                    >
-                      {formattedDate.display}
-                    </time>
+                    {formattedDate.dateTime ? (
+                      <time
+                        className="mt-1 block text-xs text-slate-500"
+                        dateTime={formattedDate.dateTime}
+                      >
+                        {formattedDate.display}
+                      </time>
+                    ) : (
+                      <span className="mt-1 block text-xs text-slate-500">
+                        {formattedDate.display}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -178,15 +178,21 @@ export default function RecentTransactions({
                         ? "text-emerald-700"
                         : "text-slate-900"
                   }`}
-                  aria-label={
-                    hasValidAmount
-                      ? `${isCredit ? "Credit" : "Debit"} of ${amount}`
-                      : "Transaction amount unavailable"
-                  }
                 >
-                  {!hasValidAmount
-                    ? amount
-                    : `${isCredit ? "+" : "−"}${amount}`}
+                  {hasValidAmount ? (
+                    <>
+                      <span className="sr-only">
+                        {isCredit ? "Credit: " : "Debit: "}
+                      </span>
+
+                      <data value={transaction.amount.toString()}>
+                        {isCredit ? "+" : "−"}
+                        {amount}
+                      </data>
+                    </>
+                  ) : (
+                    amount
+                  )}
                 </p>
               </li>
             );

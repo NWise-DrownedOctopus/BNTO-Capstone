@@ -193,7 +193,7 @@ function SpendingCategoryBreakdown() {
             ))}
           </div>
 
-          <ul className="space-y-4">
+          <ul className="space-y-4" aria-label="Spending category details">
             {validCategories.map((category) => {
               const percentage =
                 totalSpending > 0
@@ -238,6 +238,7 @@ function SpendingCategoryBreakdown() {
 export default function AnalyticsView() {
   const [showSampleDataNotice, setShowSampleDataNotice] = useState(true);
   const noticeId = useId();
+  const noticeDescriptionId = useId();
 
   const validCategories = SPENDING_CATEGORIES.filter(
     (category) =>
@@ -284,6 +285,7 @@ export default function AnalyticsView() {
         <aside
           className="flex items-start justify-between gap-4 rounded-xl border border-amber-300 bg-amber-50 p-4"
           aria-labelledby={noticeId}
+          aria-describedby={noticeDescriptionId}
         >
           <div>
             <h2
@@ -293,7 +295,10 @@ export default function AnalyticsView() {
               Demonstration data
             </h2>
 
-            <p className="mt-1 text-sm leading-6 text-amber-900">
+            <p
+              id={noticeDescriptionId}
+              className="mt-1 text-sm leading-6 text-amber-900"
+            >
               These figures are examples for the dashboard interface. They
               are not calculated from your actual accounts or transactions.
             </p>

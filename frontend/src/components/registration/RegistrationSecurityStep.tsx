@@ -1,3 +1,4 @@
+import { useId } from "react";
 import PasswordField from "../common/PasswordField";
 import ShieldIcon from "../icons/ShieldIcon";
 
@@ -22,6 +23,8 @@ export default function RegistrationSecurityStep({
   onChange,
   disabled = false,
 }: RegistrationSecurityStepProps) {
+  const id = useId();
+
   return (
     <div className="space-y-5">
       <PasswordField
@@ -52,7 +55,7 @@ export default function RegistrationSecurityStep({
       />
 
       <section
-        aria-labelledby="password-security-heading"
+        aria-labelledby={`${id}-password-security-heading`}
         className="rounded-lg border border-blue-200 bg-blue-50 p-4"
       >
         <div className="flex items-start gap-3">
@@ -63,7 +66,7 @@ export default function RegistrationSecurityStep({
 
           <div>
             <h3
-              id="password-security-heading"
+              id={`${id}-password-security-heading`}
               className="text-sm font-semibold text-blue-900"
             >
               Protect your account

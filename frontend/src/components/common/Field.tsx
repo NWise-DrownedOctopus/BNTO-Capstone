@@ -100,7 +100,11 @@ export default function Field({
       )}
 
       {hasError && (
-        <p id={errorId} className="mt-1.5 text-sm font-medium text-red-700">
+        <p
+          id={errorId}
+          aria-live="polite"
+          className="mt-1.5 text-sm font-medium text-red-700"
+        >
           {error}
         </p>
       )}

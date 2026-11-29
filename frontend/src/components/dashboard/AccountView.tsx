@@ -14,7 +14,7 @@ type AccountsViewProps = {
   onRetry: () => void;
 };
 
-export default function AccountsView({
+export default function AccountView({
   accounts,
   transactions,
   isLoading,
@@ -71,15 +71,19 @@ export default function AccountsView({
             />
           </div>
         ) : (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <ul
+            aria-label="Your bank accounts"
+            className="mt-6 grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3"
+          >
             {accounts.map((account, index) => (
-              <AccountCard
-                key={account.id}
-                account={account}
-                index={index}
-              />
+              <li key={account.id} className="min-w-0">
+                <AccountCard
+                  account={account}
+                  index={index}
+                />
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </section>
 

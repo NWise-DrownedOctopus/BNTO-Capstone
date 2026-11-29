@@ -2,12 +2,14 @@ type DashboardIconProps = {
   className?: string;
   size?: number;
   decorative?: boolean;
+  label?: string;
 };
 
 export default function DashboardIcon({
   className = "",
   size = 24,
   decorative = true,
+  label = "Dashboard",
 }: DashboardIconProps) {
   return (
     <svg
@@ -23,7 +25,7 @@ export default function DashboardIcon({
       className={className}
       aria-hidden={decorative ? true : undefined}
       role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : "Dashboard"}
+      aria-label={decorative ? undefined : label}
       focusable="false"
     >
       <rect x="3" y="3" width="7" height="9" rx="1" />

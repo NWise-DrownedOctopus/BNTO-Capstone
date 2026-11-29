@@ -50,7 +50,8 @@ function isAccount(value: unknown): value is Account {
     typeof account.name === "string" &&
     typeof account.balance === "number" &&
     Number.isFinite(account.balance) &&
-    typeof account.lastFour === "string"
+    typeof account.lastFour === "string" &&
+    /^\d{4}$/.test(account.lastFour)
   );
 }
 

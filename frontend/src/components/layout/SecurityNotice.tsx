@@ -36,12 +36,14 @@ export default function SecurityNotice({
   const styles = variantStyles[variant];
   const titleId = useId();
 
+  const containerClasses = [
+    "flex items-start gap-3 rounded-lg border p-4",
+    styles.container,
+  ].join(" ");
+
   return (
     <aside
-      className={[
-        "flex items-start gap-3 rounded-lg border p-4",
-        styles.container,
-      ].join(" ")}
+      className={containerClasses}
       aria-labelledby={titleId}
     >
       <span

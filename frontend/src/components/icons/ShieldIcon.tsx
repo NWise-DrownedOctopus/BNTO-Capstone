@@ -2,12 +2,14 @@ type ShieldIconProps = {
   className?: string;
   size?: number;
   decorative?: boolean;
+  label?: string;
 };
 
 export default function ShieldIcon({
   className = "",
   size = 24,
   decorative = true,
+  label = "Security shield",
 }: ShieldIconProps) {
   const iconSize = Number.isFinite(size) && size > 0 ? size : 24;
 
@@ -25,7 +27,7 @@ export default function ShieldIcon({
       className={className}
       aria-hidden={decorative ? true : undefined}
       role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : "Security shield"}
+      aria-label={decorative ? undefined : label}
       focusable="false"
     >
       <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />

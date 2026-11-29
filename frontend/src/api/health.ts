@@ -1,4 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
+const API_URL = import.meta.env.VITE_API_URL
+  ?.trim()
+  .replace(/\/+$/, "");
 
 export async function checkBackendConnection(): Promise<boolean> {
   if (!API_URL) {

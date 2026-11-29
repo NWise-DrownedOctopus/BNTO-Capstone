@@ -1,3 +1,5 @@
+
+import { useId } from "react";
 import type { ReactNode } from "react";
 import type { DashboardView } from "../../pages/DashboardPage";
 
@@ -79,6 +81,8 @@ export default function DashboardSidebar({
   currentView,
   onViewChange,
 }: DashboardSidebarProps) {
+  const descriptionPrefix = useId();
+
   return (
     <nav
       aria-label="Dashboard navigation"
@@ -87,6 +91,7 @@ export default function DashboardSidebar({
       <ul className="flex gap-2 overflow-x-auto pb-1 md:flex-col md:pb-0">
         {NAVIGATION_ITEMS.map((item) => {
           const isActive = currentView === item.id;
+          const descriptionId = `${descriptionPrefix}-${item.id}`;
 
           return (
             <li
@@ -97,6 +102,7 @@ export default function DashboardSidebar({
                 type="button"
                 onClick={() => onViewChange(item.id)}
                 aria-pressed={isActive}
+                aria-describedby={descriptionId}
                 className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
                   isActive
                     ? "bg-blue-50 text-blue-800"
@@ -112,7 +118,10 @@ export default function DashboardSidebar({
                     {item.label}
                   </span>
 
-                  <span className="hidden truncate text-xs text-slate-500 lg:block">
+                  <span
+                    id={descriptionId}
+                    className="sr-only lg:not-sr-only lg:block lg:truncate lg:text-xs lg:text-slate-500"
+                  >
                     {item.description}
                   </span>
                 </span>

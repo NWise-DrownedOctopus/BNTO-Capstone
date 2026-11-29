@@ -1,9 +1,9 @@
+
 import { useEffect, useState } from "react";
 import { checkBackendConnection } from "./api/health";
 import CreateAccountPage from "./pages/CreateAccountPage";
 import SignInPage from "./pages/SignInPage";
 import DashboardPage from "./pages/DashboardPage";
-import  AIAssistant from "./pages/AIAssistant";
 
 type Page = "create-account" | "sign-in";
 
@@ -18,23 +18,21 @@ function hasStoredAccessToken(): boolean {
 }
 
 export default function App() {
+  const [page, setPage] = useState<Page>("create-account");
+  const [isSignedIn, setIsSignedIn] = useState(hasStoredAccessToken);
 
   useEffect(() => {
-  async function checkConnection() {
-    try {
-      const result = await checkBackendConnection();
-      console.log("Backend health check:", result);
-    } catch (error) {
-      console.error("Backend connection failed:", error);
+    async function checkConnection() {
+      try {
+        const result = await checkBackendConnection();
+        console.log("Backend health check:", result);
+      } catch (error) {
+        console.error("Backend connection failed:", error);
+      }
     }
-  }
 
-  checkConnection();
-}, []);
-
-  const [page, setPage] = useState<Page>("create-account");
-
-  const [isSignedIn, setIsSignedIn] = useState(hasStoredAccessToken); // Replace with useState(true) to test dashboard page without backend connection
+    checkConnection();
+  }, []);
 
   function handleSignIn() {
     setIsSignedIn(true);
