@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { ReactNode } from "react";
 
 type SummaryCardProps = {
@@ -37,11 +38,21 @@ export default function SummaryCard({
   icon,
   trend,
 }: SummaryCardProps) {
+  const headingId = useId();
+
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <article
+      aria-labelledby={headingId}
+      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="text-sm font-medium text-slate-600">{title}</h2>
+          <h2
+            id={headingId}
+            className="text-sm font-medium text-slate-600"
+          >
+            {title}
+          </h2>
 
           <p className="mt-3 break-words text-2xl font-bold tracking-tight text-slate-950">
             {value}
@@ -71,7 +82,9 @@ export default function SummaryCard({
           <span className="sr-only">
             Trend {trendDescriptions[trend.direction]}:{" "}
           </span>
+
           {trend.value}
+
           <span className="ml-1 font-normal text-slate-600">
             {trend.label}
           </span>

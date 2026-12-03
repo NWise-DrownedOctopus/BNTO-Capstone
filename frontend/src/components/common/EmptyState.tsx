@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 type EmptyStateProps = {
   title: string;
@@ -17,6 +17,10 @@ export default function EmptyState({
   className = "",
   headingLevel = 2,
 }: EmptyStateProps) {
+  const id = useId();
+  const headingId = `${id}-heading`;
+  const messageId = `${id}-message`;
+
   const Heading = `h${headingLevel}` as const;
 
   const containerClasses = [
@@ -28,7 +32,11 @@ export default function EmptyState({
     .join(" ");
 
   return (
-    <div className={containerClasses}>
+    <div
+      aria-labelledby={headingId}
+      aria-describedby={messageId}
+      className={containerClasses}
+    >
       {icon && (
         <div
           className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-600"
@@ -38,11 +46,17 @@ export default function EmptyState({
         </div>
       )}
 
-      <Heading className="text-lg font-semibold text-slate-900">
+      <Heading
+        id={headingId}
+        className="text-lg font-semibold text-slate-900"
+      >
         {title}
       </Heading>
 
-      <p className="mt-2 max-w-md text-sm leading-6 text-slate-600">
+      <p
+        id={messageId}
+        className="mt-2 max-w-md text-sm leading-6 text-slate-600"
+      >
         {message}
       </p>
 

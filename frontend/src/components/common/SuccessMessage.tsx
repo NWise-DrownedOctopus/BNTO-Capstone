@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 type SuccessMessageProps = {
   title: string;
@@ -15,6 +15,10 @@ export default function SuccessMessage({
   className = "",
   headingLevel = 2,
 }: SuccessMessageProps) {
+  const id = useId();
+  const headingId = `${id}-heading`;
+  const messageId = `${id}-message`;
+
   const Heading = `h${headingLevel}` as const;
 
   const containerClasses = [
@@ -25,7 +29,13 @@ export default function SuccessMessage({
     .join(" ");
 
   return (
-    <div role="status" className={containerClasses}>
+    <div
+      role="status"
+      aria-atomic="true"
+      aria-labelledby={headingId}
+      aria-describedby={messageId}
+      className={containerClasses}
+    >
       <div className="flex items-start gap-3">
         <svg
           className="mt-0.5 h-5 w-5 shrink-0 text-green-700"
@@ -44,11 +54,17 @@ export default function SuccessMessage({
         </svg>
 
         <div className="min-w-0 flex-1">
-          <Heading className="text-sm font-semibold text-green-900">
+          <Heading
+            id={headingId}
+            className="text-sm font-semibold text-green-900"
+          >
             {title}
           </Heading>
 
-          <p className="mt-1 text-sm leading-5 text-green-800">
+          <p
+            id={messageId}
+            className="mt-1 text-sm leading-5 text-green-800"
+          >
             {message}
           </p>
 

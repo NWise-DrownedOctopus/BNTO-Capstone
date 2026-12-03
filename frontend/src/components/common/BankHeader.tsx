@@ -1,4 +1,4 @@
-import ShieldIcon from "../components/icons/ShieldIcon";
+import ShieldIcon from "../icons/ShieldIcon";
 
 type BankHeaderProps = {
   subtitle?: string;
@@ -15,7 +15,7 @@ export default function BankHeader({
         <a
           href="/"
           className="inline-flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-          aria-label="Banking app home"
+          aria-label="BNTO Bank home"
         >
           <span
             className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-700 text-white"
@@ -26,7 +26,7 @@ export default function BankHeader({
 
           <span className="flex flex-col">
             <span className="text-lg font-bold leading-tight text-gray-900">
-              SecureBank
+              BNTO Bank
             </span>
 
             <span className="text-sm text-gray-600">{subtitle}</span>
@@ -35,7 +35,9 @@ export default function BankHeader({
 
         {showSecurityBadge && (
           <div className="inline-flex items-center gap-2 rounded-full bg-green-50 px-3 py-2 text-sm font-medium text-green-800">
-            <ShieldIcon size={16} />
+            <span aria-hidden="true" className="flex items-center">
+              <ShieldIcon size={16} />
+            </span>
             <span>Secure Banking</span>
           </div>
         )}

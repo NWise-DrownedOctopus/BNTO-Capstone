@@ -50,6 +50,7 @@ export default function RegistrationContactStep({
         type="tel"
         placeholder="Enter your phone number"
         autoComplete="tel"
+        inputMode="tel"
         value={phone}
         onChange={(event) =>
           onChange("phone", event.target.value)

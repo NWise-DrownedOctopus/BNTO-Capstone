@@ -1,4 +1,4 @@
-import type { FieldsetHTMLAttributes, ReactNode } from "react";
+import { useId, type FieldsetHTMLAttributes, type ReactNode } from "react";
 
 type FormFieldsetProps = Omit<
   FieldsetHTMLAttributes<HTMLFieldSetElement>,
@@ -14,22 +14,36 @@ export default function FormFieldset({
   description,
   children,
   className = "",
+  "aria-describedby": ariaDescribedBy,
   ...fieldsetProps
 }: FormFieldsetProps) {
+  const descriptionId = useId();
+
+  const describedBy = [
+    ariaDescribedBy,
+    description ? descriptionId : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ") || undefined;
+
   return (
     <fieldset
       {...fieldsetProps}
+      aria-describedby={describedBy}
       className={`min-w-0 space-y-5 ${className}`}
     >
-      <div className="space-y-1">
-        <legend className="text-lg font-semibold text-slate-900">
-          {title}
-        </legend>
+      <legend className="text-lg font-semibold text-slate-900">
+        {title}
+      </legend>
 
-        {description && (
-          <p className="text-sm leading-5 text-slate-600">{description}</p>
-        )}
-      </div>
+      {description && (
+        <p
+          id={descriptionId}
+          className="text-sm leading-5 text-slate-600"
+        >
+          {description}
+        </p>
+      )}
 
       {children}
     </fieldset>

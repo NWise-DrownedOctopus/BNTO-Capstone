@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { registerUser } from "../api/auth";
 import Field from "../components/common/Field";
 import PasswordField from "../components/common/PasswordField";
@@ -89,6 +89,23 @@ export default function CreateAccountPage({
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+  const previousStepRef = useRef(currentStep);
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (previousStepRef.current !== currentStep) {
+      stepHeadingRef.current?.focus();
+      previousStepRef.current = currentStep;
+    }
+  }, [currentStep]);
+
+  useEffect(() => {
+    if (isSubmitted) {
+      successHeadingRef.current?.focus();
+    }
+  }, [isSubmitted]);
 
   const updateValue = (field: keyof RegistrationValues, value: string) => {
     setValues((previous) => ({ ...previous, [field]: value }));
@@ -258,7 +275,7 @@ export default function CreateAccountPage({
         homeAddress: values.address.trim(),
         email: values.email.trim(),
         password: values.password,
-});
+      });
 
       setIsSubmitted(true);
     } catch (error) {
@@ -405,10 +422,12 @@ export default function CreateAccountPage({
 
             <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
               <div className="flex items-start gap-3">
-                <ShieldIcon
-                  size={22}
-                  className="mt-0.5 shrink-0 text-blue-700"
-                />
+                <span aria-hidden="true">
+                  <ShieldIcon
+                    size={22}
+                    className="mt-0.5 shrink-0 text-blue-700"
+                  />
+                </span>
                 <div>
                   <h3 className="text-sm font-semibold text-blue-900">
                     Protect your account
@@ -574,7 +593,11 @@ export default function CreateAccountPage({
               </svg>
             </div>
 
-            <h1 className="mt-5 text-center text-2xl font-bold text-gray-900">
+            <h1
+              ref={successHeadingRef}
+              tabIndex={-1}
+              className="mt-5 text-center text-2xl font-bold text-gray-900"
+            >
               Registration submitted
             </h1>
             <p className="mt-3 text-center leading-6 text-gray-600">
@@ -606,7 +629,10 @@ export default function CreateAccountPage({
             className="inline-flex items-center gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-4"
             aria-label="BNTO Bank home"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-700 text-white">
+            <span
+              aria-hidden="true"
+              className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-700 text-white"
+            >
               <ShieldIcon size={27} />
             </span>
             <span>
@@ -691,10 +717,12 @@ export default function CreateAccountPage({
 
               <div className="mt-6 rounded-lg border border-blue-200 bg-blue-50 p-4">
                 <div className="flex items-start gap-3">
-                  <ShieldIcon
-                    size={20}
-                    className="mt-0.5 shrink-0 text-blue-700"
-                  />
+                  <span aria-hidden="true">
+                    <ShieldIcon
+                      size={20}
+                      className="mt-0.5 shrink-0 text-blue-700"
+                    />
+                  </span>
                   <p className="text-sm leading-5 text-blue-900">
                     Your security matters. Keep your sign-in information
                     private.
@@ -709,7 +737,9 @@ export default function CreateAccountPage({
                   Step {currentStep + 1} of {STEPS.length}
                 </p>
                 <h1
+                  ref={stepHeadingRef}
                   id="registration-step-heading"
+                  tabIndex={-1}
                   className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl"
                 >
                   {STEPS[currentStep].title}

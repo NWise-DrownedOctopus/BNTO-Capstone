@@ -35,7 +35,9 @@ export default function DashboardHeader({
 
           <div className="flex items-center gap-3 sm:gap-5">
             <div className="hidden text-right sm:block">
-              <p className="text-xs text-slate-500">Welcome back,</p>
+              <p className="text-xs text-slate-500">
+                Welcome back,
+              </p>
 
               <p className="max-w-48 truncate text-sm font-semibold text-slate-900">
                 {displayName}

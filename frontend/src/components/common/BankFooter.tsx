@@ -15,7 +15,7 @@ export default function BankFooter({
         )}
 
         <p className="text-sm text-gray-500">
-          &copy; {new Date().getFullYear()} BNTOBank. All rights reserved.
+          &copy; {new Date().getFullYear()} BNTO Bank. All rights reserved.
         </p>
       </div>
     </footer>

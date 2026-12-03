@@ -57,7 +57,7 @@ export default function PasswordField({
         onClick={toggleVisibility}
         disabled={disabled}
         aria-label={isVisible ? "Hide password" : "Show password"}
-        aria-pressed={isVisible}
+        aria-controls={id}
         className={[
           "absolute right-2 top-[34px]",
           "flex min-h-11 min-w-11 items-center justify-center",

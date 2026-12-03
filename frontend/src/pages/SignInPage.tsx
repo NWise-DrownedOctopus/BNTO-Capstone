@@ -97,7 +97,11 @@ export default function SignInPage({
         aria-labelledby="sign-in-heading"
         className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
       >
-        <form onSubmit={handleSubmit} aria-label="Sign in">
+        <form
+          onSubmit={handleSubmit}
+          aria-labelledby="sign-in-heading"
+          aria-busy={isSubmitting}
+        >
           <div className="space-y-6 px-6 py-8 sm:px-10 sm:py-10">
             <div>
               <p className="mb-2 text-sm font-semibold text-slate-500">

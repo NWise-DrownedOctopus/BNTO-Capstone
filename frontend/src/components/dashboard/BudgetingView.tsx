@@ -59,6 +59,8 @@ function getBudgetStatus(category: BudgetCategory) {
 }
 
 function BudgetProgress({ category }: { category: BudgetCategory }) {
+  const headingId = useId();
+
   const percentage =
     category.budget > 0
       ? (category.spent / category.budget) * 100
@@ -69,13 +71,20 @@ function BudgetProgress({ category }: { category: BudgetCategory }) {
   const visualPercentage = Math.min(Math.max(percentage, 0), 100);
   const status = getBudgetStatus(category);
   const remaining = category.budget - category.spent;
-  const progressId = `budget-progress-${category.id}`;
 
   return (
-    <article className="rounded-xl border border-slate-200 p-4">
+    <article
+      aria-labelledby={headingId}
+      className="rounded-xl border border-slate-200 p-4"
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-semibold text-slate-900">{category.name}</h3>
+          <h3
+            id={headingId}
+            className="font-semibold text-slate-900"
+          >
+            {category.name}
+          </h3>
 
           <p className="mt-1 text-sm text-slate-600">
             {formatCurrency(category.spent)} spent of{" "}
@@ -91,7 +100,6 @@ function BudgetProgress({ category }: { category: BudgetCategory }) {
       </div>
 
       <div
-        id={progressId}
         className="mt-4 h-2.5 overflow-hidden rounded-full bg-slate-100"
         role="progressbar"
         aria-label={`${category.name} budget used`}
@@ -100,7 +108,7 @@ function BudgetProgress({ category }: { category: BudgetCategory }) {
         aria-valuenow={Math.round(visualPercentage)}
         aria-valuetext={`${formatCurrency(category.spent)} spent out of ${formatCurrency(
           category.budget,
-        )}; ${Math.max(percentage, 0).toFixed(0)} percent used`}
+        )}; ${Math.max(percentage, 0).toFixed(0)} percent used; ${status.label}`}
       >
         <div
           className={`h-full rounded-full ${status.barColor} motion-reduce:transition-none`}
@@ -148,6 +156,9 @@ export default function BudgetingView() {
 
   const [inputErrors, setInputErrors] = useState<Record<string, string>>({});
   const noticeHeadingId = useId();
+  const noticeDescriptionId = useId();
+  const inputIdPrefix = useId();
+  const instructionsId = useId();
 
   const totalBudget = budgets.reduce(
     (total, category) => total + category.budget,
@@ -292,6 +303,7 @@ export default function BudgetingView() {
         <aside
           className="flex items-start justify-between gap-4 rounded-xl border border-amber-300 bg-amber-50 p-4"
           aria-labelledby={noticeHeadingId}
+          aria-describedby={noticeDescriptionId}
         >
           <div>
             <h2
@@ -301,7 +313,10 @@ export default function BudgetingView() {
               Demonstration budgets
             </h2>
 
-            <p className="mt-1 text-sm leading-6 text-amber-900">
+            <p
+              id={noticeDescriptionId}
+              className="mt-1 text-sm leading-6 text-amber-900"
+            >
               These budgets and spending amounts are examples. Changes you
               make here only affect this page and are not saved to a server.
             </p>
@@ -393,74 +408,84 @@ export default function BudgetingView() {
         </div>
 
         <div className="mt-8 border-t border-slate-200 pt-6">
-          <h3 className="text-base font-semibold text-slate-900">
-            Edit budget limits
-          </h3>
+          <fieldset className="min-w-0 border-0 p-0">
+            <legend className="text-base font-semibold text-slate-900">
+              Edit budget limits
+            </legend>
 
-          <p className="mt-1 text-sm text-slate-600">
-            Enter an amount between $0 and {formatCurrency(MAX_BUDGET)} for
-            each category. Valid changes update this page immediately but
-            are not saved to your account.
-          </p>
+            <p
+              id={instructionsId}
+              className="mt-1 text-sm text-slate-600"
+            >
+              Enter an amount between $0 and {formatCurrency(MAX_BUDGET)} for
+              each category. Valid changes update this page immediately but
+              are not saved to your account.
+            </p>
 
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {budgets.map((category) => {
-              const inputId = `budget-${category.id}`;
-              const errorId = `${inputId}-error`;
-              const error = inputErrors[category.id];
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {budgets.map((category) => {
+                const inputId = `${inputIdPrefix}-budget-${category.id}`;
+                const errorId = `${inputId}-error`;
+                const error = inputErrors[category.id];
 
-              return (
-                <div key={category.id}>
-                  <label
-                    htmlFor={inputId}
-                    className="mb-2 block text-sm font-medium text-slate-700"
-                  >
-                    {category.name} monthly limit
-                  </label>
-
-                  <div
-                    className={`flex items-center rounded-lg border ${
-                      error ? "border-red-600" : "border-slate-300"
-                    } focus-within:border-blue-700 focus-within:ring-2 focus-within:ring-blue-100`}
-                  >
-                    <span
-                      className="pl-3 text-sm text-slate-500"
-                      aria-hidden="true"
+                return (
+                  <div key={category.id}>
+                    <label
+                      htmlFor={inputId}
+                      className="mb-2 block text-sm font-medium text-slate-700"
                     >
-                      $
-                    </span>
+                      {category.name} monthly limit
+                    </label>
 
-                    <input
-                      id={inputId}
-                      type="number"
-                      min="0"
-                      max={MAX_BUDGET}
-                      step="0.01"
-                      inputMode="decimal"
-                      value={budgetInputs[category.id] ?? ""}
-                      onChange={(event) =>
-                        updateBudgetInput(category.id, event.target.value)
-                      }
-                      onBlur={() => validateBudgetOnBlur(category.id)}
-                      aria-invalid={error ? true : undefined}
-                      aria-describedby={error ? errorId : undefined}
-                      className="min-h-11 w-full rounded-lg bg-transparent px-3 py-2 text-sm text-slate-900 outline-none"
-                    />
+                    <div
+                      className={`flex items-center rounded-lg border ${
+                        error ? "border-red-600" : "border-slate-300"
+                      } focus-within:border-blue-700 focus-within:ring-2 focus-within:ring-blue-100`}
+                    >
+                      <span
+                        className="pl-3 text-sm text-slate-500"
+                        aria-hidden="true"
+                      >
+                        $
+                      </span>
+
+                      <input
+                        id={inputId}
+                        type="number"
+                        min="0"
+                        max={MAX_BUDGET}
+                        step="0.01"
+                        inputMode="decimal"
+                        value={budgetInputs[category.id] ?? ""}
+                        onChange={(event) =>
+                          updateBudgetInput(category.id, event.target.value)
+                        }
+                        onBlur={() => validateBudgetOnBlur(category.id)}
+                        aria-invalid={error ? true : undefined}
+                        aria-describedby={
+                          error
+                            ? `${instructionsId} ${errorId}`
+                            : instructionsId
+                        }
+                        className="min-h-11 w-full rounded-lg bg-transparent px-3 py-2 text-sm text-slate-900 outline-none"
+                      />
+                    </div>
+
+                    {error && (
+                      <p
+                        id={errorId}
+                        role="status"
+                        aria-atomic="true"
+                        className="mt-1 text-sm font-medium text-red-700"
+                      >
+                        {error}
+                      </p>
+                    )}
                   </div>
-
-                  {error && (
-                    <p
-                      id={errorId}
-                      role="alert"
-                      className="mt-1 text-sm font-medium text-red-700"
-                    >
-                      {error}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </fieldset>
         </div>
       </section>
     </div>

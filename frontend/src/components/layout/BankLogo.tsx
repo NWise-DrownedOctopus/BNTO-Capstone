@@ -41,6 +41,7 @@ export default function BankLogo({
           strokeLinecap="round"
           strokeLinejoin="round"
           className="h-3/5 w-3/5"
+          focusable="false"
         >
           {/* Stylized bank building */}
           <path d="M3 9h18L12 4 3 9Z" />

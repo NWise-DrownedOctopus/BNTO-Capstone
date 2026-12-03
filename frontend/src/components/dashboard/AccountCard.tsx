@@ -84,12 +84,18 @@ export default function AccountCard({
       </div>
 
       <div className="mt-6">
-        <p className="text-sm text-slate-500">Current balance</p>
+        <p className="text-sm text-slate-500">
+          Current balance
+        </p>
 
         <p className="mt-1 break-words text-2xl font-bold tracking-tight text-slate-950">
-          {balance === null
-            ? "Balance unavailable"
-            : formatCurrency(balance)}
+          {balance === null ? (
+            "Balance unavailable"
+          ) : (
+            <data value={balance.toString()}>
+              {formatCurrency(balance)}
+            </data>
+          )}
         </p>
       </div>
     </article>

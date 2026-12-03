@@ -82,6 +82,7 @@ export default function FormStatus({
   return (
     <div
       role={type === "error" ? "alert" : "status"}
+      aria-atomic="true"
       className={containerClasses}
     >
       <StatusIcon type={type} />

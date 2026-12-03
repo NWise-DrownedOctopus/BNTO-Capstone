@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 type ErrorMessageProps = {
   title?: string;
@@ -19,6 +19,10 @@ export default function ErrorMessage({
   className = "",
   headingLevel = 2,
 }: ErrorMessageProps) {
+  const id = useId();
+  const headingId = `${id}-heading`;
+  const messageId = `${id}-message`;
+
   const Heading = `h${headingLevel}` as const;
 
   const containerClasses = [
@@ -33,7 +37,12 @@ export default function ErrorMessage({
     : "An unexpected error occurred. Please try again.";
 
   return (
-    <div role="alert" className={containerClasses}>
+    <div
+      role="alert"
+      aria-labelledby={headingId}
+      aria-describedby={messageId}
+      className={containerClasses}
+    >
       <div className="flex items-start gap-3">
         <svg
           className="mt-0.5 h-5 w-5 shrink-0 text-red-600"
@@ -52,11 +61,16 @@ export default function ErrorMessage({
         </svg>
 
         <div className="min-w-0 flex-1">
-          <Heading className="text-sm font-semibold text-red-900">
+          <Heading
+            id={headingId}
+            className="text-sm font-semibold text-red-900"
+          >
             {title}
           </Heading>
 
-          <p className="mt-1 text-sm text-red-800">{displayMessage}</p>
+          <p id={messageId} className="mt-1 text-sm text-red-800">
+            {displayMessage}
+          </p>
 
           {children && (
             <div className="mt-2 text-sm text-red-800">{children}</div>
