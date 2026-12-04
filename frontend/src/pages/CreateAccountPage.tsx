@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { registerUser } from "../api/auth";
+import { AuthApiError, registerUser } from "../api/auth";
 import Field from "../components/common/Field";
 import PasswordField from "../components/common/PasswordField";
 import ShieldIcon from "../components/icons/ShieldIcon";
@@ -20,6 +20,27 @@ type RegistrationValues = {
 };
 
 type RegistrationErrors = Partial<Record<keyof RegistrationValues, string>>;
+
+const BACKEND_FIELD_MAP: Record<string, keyof RegistrationValues> = {
+  firstName: "firstName",
+  lastName: "lastName",
+  dateOfBirth: "birthDate",
+  email: "email",
+  mobileNumber: "phone",
+  homeAddress: "address",
+  password: "password",
+};
+
+const FIELD_STEPS: Record<keyof RegistrationValues, number> = {
+  firstName: 0,
+  lastName: 0,
+  birthDate: 0,
+  email: 1,
+  phone: 1,
+  address: 1,
+  password: 2,
+  confirmPassword: 2,
+};
 
 const INITIAL_VALUES: RegistrationValues = {
   firstName: "",
@@ -113,60 +134,82 @@ export default function CreateAccountPage({
     setFormError("");
   };
 
-  const getStepErrors = (step: number): RegistrationErrors => {
-    const nextErrors: RegistrationErrors = {};
+const getStepErrors = (step: number): RegistrationErrors => {
+  const nextErrors: RegistrationErrors = {};
 
-    if (step === 0) {
-      if (!values.firstName.trim()) {
-        nextErrors.firstName = "Enter your first name.";
-      }
-
-      if (!values.lastName.trim()) {
-        nextErrors.lastName = "Enter your last name.";
-      }
-
-      const birthDateError = validateBirthDate(values.birthDate);
-      if (birthDateError) {
-        nextErrors.birthDate = birthDateError;
-      }
+  if (step === 0) {
+    if (!values.firstName.trim()) {
+      nextErrors.firstName = "Enter your first name.";
+    } else if (values.firstName.trim().length > 100) {
+      nextErrors.firstName =
+        "Your first name cannot exceed 100 characters.";
     }
 
-    if (step === 1) {
-      const email = values.email.trim();
-
-      if (!email) {
-        nextErrors.email = "Enter your email address.";
-      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        nextErrors.email = "Enter a valid email address.";
-      }
-
-      if (!values.phone.trim()) {
-        nextErrors.phone = "Enter your phone number.";
-      }
-
-      if (!values.address.trim()) {
-        nextErrors.address = "Enter your street address.";
-      }
+    if (!values.lastName.trim()) {
+      nextErrors.lastName = "Enter your last name.";
+    } else if (values.lastName.trim().length > 100) {
+      nextErrors.lastName =
+        "Your last name cannot exceed 100 characters.";
     }
 
-    if (step === 2) {
-      if (!values.password) {
-        nextErrors.password = "Create a password.";
-      } else if (values.password.length < 8) {
-        nextErrors.password =
-          "Your password must be at least 8 characters long.";
-      }
+    const birthDateError = validateBirthDate(values.birthDate);
 
-      if (!values.confirmPassword) {
-        nextErrors.confirmPassword =
-          "Enter your password again to confirm it.";
-      } else if (values.password !== values.confirmPassword) {
-        nextErrors.confirmPassword = "Your passwords do not match.";
-      }
+    if (birthDateError) {
+      nextErrors.birthDate = birthDateError;
+    }
+  }
+
+  if (step === 1) {
+    const email = values.email.trim();
+    const phone = values.phone.trim();
+    const address = values.address.trim();
+
+    if (!email) {
+      nextErrors.email = "Enter your email address.";
+    } else if (email.length > 255) {
+      nextErrors.email =
+        "Your email address cannot exceed 255 characters.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      nextErrors.email = "Enter a valid email address.";
     }
 
-    return nextErrors;
-  };
+    if (!phone) {
+      nextErrors.phone = "Enter your phone number.";
+    } else if (!/^[0-9+()\-\s]{7,20}$/.test(phone)) {
+      nextErrors.phone =
+        "Enter a phone number between 7 and 20 characters using digits, spaces, parentheses, plus signs, or hyphens.";
+    }
+
+    if (!address) {
+      nextErrors.address = "Enter your street address.";
+    } else if (address.length > 255) {
+      nextErrors.address =
+        "Your address cannot exceed 255 characters.";
+    }
+  }
+
+  if (step === 2) {
+    if (!values.password) {
+      nextErrors.password = "Create a password.";
+    } else if (values.password.length < 8) {
+      nextErrors.password =
+        "Your password must be at least 8 characters long.";
+    } else if (values.password.length > 72) {
+      nextErrors.password =
+        "Your password cannot exceed 72 characters.";
+    }
+
+    if (!values.confirmPassword) {
+      nextErrors.confirmPassword =
+        "Enter your password again to confirm it.";
+    } else if (values.password !== values.confirmPassword) {
+      nextErrors.confirmPassword =
+        "Your passwords do not match.";
+    }
+  }
+
+  return nextErrors;
+};
 
   const validateStep = (step: number): boolean => {
     const nextErrors = getStepErrors(step);
@@ -214,8 +257,11 @@ export default function CreateAccountPage({
 
   const handleContinue = () => {
     if (!validateStep(currentStep)) {
-      return;
-    }
+  setFormError(
+    "Please correct the identified fields before continuing.",
+  );
+  return;
+}
 
     if (currentStep < STEPS.length - 1) {
       setCurrentStep((step) => step + 1);
@@ -279,14 +325,48 @@ export default function CreateAccountPage({
 
       setIsSubmitted(true);
     } catch (error) {
-      setFormError(
-        error instanceof Error
-          ? error.message
-          : "We couldn't create your account. Please try again.",
+  if (error instanceof AuthApiError) {
+    const backendErrors: RegistrationErrors = {};
+    let firstInvalidStep = STEPS.length;
+
+    for (const [field, message] of Object.entries(error.fieldErrors)) {
+      const frontendField = BACKEND_FIELD_MAP[field];
+
+      if (!frontendField) {
+        continue;
+      }
+
+      backendErrors[frontendField] = message;
+
+      firstInvalidStep = Math.min(
+        firstInvalidStep,
+        FIELD_STEPS[frontendField],
       );
-    } finally {
-      setIsSubmitting(false);
     }
+
+    if (Object.keys(backendErrors).length > 0) {
+      setErrors(backendErrors);
+      setCurrentStep(firstInvalidStep);
+      setFormError(
+        "Please correct the identified fields and try again.",
+      );
+    } else if (error.status === 409) {
+      setFormError(
+        "We couldn't register this email address. If you already have an account, try signing in.",
+      );
+    } else {
+      setFormError(error.message);
+    }
+  } else {
+    setFormError(
+      error instanceof Error
+        ? error.message
+        : "We couldn't create your account. Please try again.",
+    );
+  }
+} finally {
+  setIsSubmitting(false);
+}
   };
 
   const renderStepContent = () => {

@@ -30,6 +30,7 @@ export class AuthApiError extends Error {
   constructor(
     message: string,
     public readonly status: number,
+    public readonly fieldErrors: Record<string, string> = {},
   ) {
     super(message);
     this.name = "AuthApiError";
@@ -50,43 +51,50 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-async function getErrorMessage(
+async function getApiError(
   response: Response,
   fallback: string,
-): Promise<string> {
-  let responseText: string;
+): Promise<AuthApiError> {
+  let message = `${fallback} (HTTP ${response.status})`;
+  const fieldErrors: Record<string, string> = {};
 
   try {
-    responseText = await response.text();
-  } catch {
-    return `${fallback} (HTTP ${response.status})`;
-  }
+    const data: unknown = await response.json();
 
-  if (responseText.trim()) {
-    try {
-      const data: unknown = JSON.parse(responseText);
+    if (isRecord(data)) {
+      for (const key of ["message", "error", "detail"]) {
+        const value = data[key];
 
-      if (isRecord(data)) {
-        for (const key of ["message", "error", "detail"]) {
-          const value = data[key];
+        if (typeof value === "string" && value.trim()) {
+          message = value.trim().slice(0, 500);
+          break;
+        }
+      }
 
+      if (isRecord(data.fieldErrors)) {
+        for (const [field, value] of Object.entries(data.fieldErrors)) {
           if (typeof value === "string" && value.trim()) {
-            return value.trim().slice(0, 500);
+            fieldErrors[field] = value.trim().slice(0, 500);
           }
         }
       }
-    } catch {
-      // Handle a short plain-text response below.
-      if (
-        responseText.length <= 500 &&
-        !responseText.trimStart().startsWith("<")
-      ) {
-        return responseText.trim();
-      }
     }
+  } catch {
+    // Retain the fallback if the response is not valid JSON.
   }
 
-  return `${fallback} (HTTP ${response.status})`;
+  if (response.status >= 500) {
+    return new AuthApiError(
+      "The banking server encountered an error. Please try again later.",
+      response.status,
+    );
+  }
+
+  return new AuthApiError(
+    message,
+    response.status,
+    fieldErrors,
+  );
 }
 
 async function postAuthRequest(
@@ -114,10 +122,7 @@ async function postAuthRequest(
     endpoint === "register" ? "Registration failed" : "Login failed";
 
   if (!response.ok) {
-    throw new AuthApiError(
-      await getErrorMessage(response, fallback),
-      response.status,
-    );
+    throw await getApiError(response, fallback);
   }
 
   let data: unknown;

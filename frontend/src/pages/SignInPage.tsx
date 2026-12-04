@@ -17,16 +17,32 @@ type Credentials = {
   password: string;
 };
 
+type CredentialErrors = Partial<
+  Record<keyof Credentials, string>
+>;
+
 function getErrorMessage(error: unknown): string {
-  if (error instanceof AuthApiError && error.status === 401) {
-    return "The email or password you entered is incorrect. Please try again.";
+  if (error instanceof AuthApiError) {
+    switch (error.status) {
+      case 400:
+        return "Please check your email and password.";
+
+      case 401:
+        return "The email or password you entered is incorrect. Please try again.";
+
+      case 403:
+        return "The server denied your sign-in request. Please try again later.";
+
+      case 429:
+        return "Too many requests. Please wait before trying again.";
+    }
   }
 
   if (error instanceof Error && error.message.trim()) {
     return error.message;
   }
 
-  return "We couldn't sign you in. Please check your credentials and try again.";
+  return "We couldn't sign you in. Please try again.";
 }
 
 export default function SignInPage({
@@ -40,11 +56,17 @@ export default function SignInPage({
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<CredentialErrors>({});
 
   function updateCredential(field: keyof Credentials, value: string) {
     setCredentials((current) => ({
       ...current,
       [field]: value,
+    }));
+
+    setFieldErrors((current) => ({
+      ...current,
+      [field]: undefined,
     }));
 
     setError(null);
@@ -54,6 +76,35 @@ export default function SignInPage({
     event.preventDefault();
 
     if (isSubmitting) {
+      return;
+    }
+
+    const nextErrors: CredentialErrors = {};
+    const email = credentials.email.trim();
+
+    if (!email) {
+      nextErrors.email = "Enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      nextErrors.email = "Enter a valid email address.";
+    }
+
+    if (!credentials.password) {
+      nextErrors.password = "Enter your password.";
+    }
+
+    setFieldErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      setError("Please correct the identified fields.");
+
+      const firstInvalidField = nextErrors.email
+        ? "sign-in-email"
+        : "sign-in-password";
+
+      requestAnimationFrame(() => {
+        document.getElementById(firstInvalidField)?.focus();
+      });
+
       return;
     }
 
@@ -101,6 +152,7 @@ export default function SignInPage({
           onSubmit={handleSubmit}
           aria-labelledby="sign-in-heading"
           aria-busy={isSubmitting}
+          noValidate
         >
           <div className="space-y-6 px-6 py-8 sm:px-10 sm:py-10">
             <div>
@@ -141,6 +193,7 @@ export default function SignInPage({
                 }
                 required
                 disabled={isSubmitting}
+                error={fieldErrors.email}
               />
 
               <PasswordField
@@ -166,11 +219,8 @@ export default function SignInPage({
             <FormButton
               type="submit"
               loading={isSubmitting}
-              disabled={
-                isSubmitting ||
-                !credentials.email.trim() ||
-                !credentials.password
-              }
+              loadingText="Signing in..."
+              disabled={isSubmitting}
               className="w-full"
             >
               Sign in
