@@ -2,26 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   generateBudget,
   type BudgetResponse,
-} from "../api/budget";
+} from "../../api/budget";
 type GenerationStatus = "idle" | "loading" | "complete" | "error";
-
-const mockRecommendations = [
-  {
-    title: "Reduce dining expenses",
-    description:
-      "Reducing restaurant spending by approximately $100 per month could help increase your savings.",
-  },
-  {
-    title: "Build an emergency fund",
-    description:
-      "Consider setting aside at least $500 each month toward an emergency fund.",
-  },
-  {
-    title: "Review recurring subscriptions",
-    description:
-      "Look for subscriptions you rarely use and consider canceling them.",
-  },
-];
 
 export default function AIAssistant() {
   
@@ -268,47 +250,28 @@ export default function AIAssistant() {
             </ul>
           </section>
 
-          {/* AI recommendations */}
-          <section
-            aria-labelledby="ai-recommendations-heading"
-            className="rounded-2xl border border-slate-300 bg-white p-6"
-          >
-            <h3
-              id="ai-recommendations-heading"
-              className="text-lg font-bold text-slate-900"
-            >
-              AI Recommendations
-            </h3>
+{/* AI recommendations */}
+<section
+  aria-labelledby="ai-recommendations-heading"
+  className="rounded-2xl border border-slate-300 bg-white p-6"
+>
+  <h3
+    id="ai-recommendations-heading"
+    className="text-lg font-bold text-slate-900"
+  >
+    AI Recommendations
+  </h3>
 
-            <p className="mt-1 text-sm text-slate-500">
-              Suggested ways to improve your financial habits.
-            </p>
+  <p className="mt-1 text-sm text-slate-500">
+    Suggested ways to improve your financial habits.
+  </p>
 
-            <ol className="mt-6 grid gap-4">
-              {mockRecommendations.map((recommendation, index) => (
-                <li key={recommendation.title}>
-                  <article className="flex gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5">
-                    <div
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-sm font-bold text-white"
-                      aria-hidden="true"
-                    >
-                      {index + 1}
-                    </div>
-
-                    <div>
-                      <h4 className="font-semibold text-slate-900">
-                        {recommendation.title}
-                      </h4>
-
-                      <p className="mt-2 text-sm leading-6 text-slate-600">
-                        {recommendation.description}
-                      </p>
-                    </div>
-                  </article>
-                </li>
-              ))}
-            </ol>
-          </section>
+  <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">
+    <p className="whitespace-pre-wrap text-sm leading-6 text-slate-700">
+      {budgetResponse.recommendations}
+    </p>
+  </div>
+</section>
         </section>
       )}
     </div>

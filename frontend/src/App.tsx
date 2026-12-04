@@ -19,7 +19,7 @@ function hasStoredAccessToken(): boolean {
 
 export default function App() {
   const [page, setPage] = useState<Page>("create-account");
-  const [isSignedIn, setIsSignedIn] = useState(hasStoredAccessToken);
+  const [isSignedIn, setIsSignedIn] = useState(hasStoredAccessToken); //Set 'hasStoredAccessToken' to 'true' to preview dashboard without backend connection
 
   useEffect(() => {
     async function checkConnection() {
