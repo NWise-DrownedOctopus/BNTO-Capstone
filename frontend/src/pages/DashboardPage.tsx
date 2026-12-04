@@ -4,7 +4,7 @@ import DashboardHeader from "../components/dashboard/DashboardHeader";
 import DashboardSidebar from "../components/dashboard/DashboardSidebar";
 import AccountsView from "../components/dashboard/AccountView";
 import AnalyticsView from "../components/dashboard/AnalyticsView";
-import BudgetingView from "../components/dashboard/BudgetingView";
+import AIAssistant from "../components/dashboard/AIAssistant";
 
 export type DashboardView = "accounts" | "analytics" | "budgeting";
 
@@ -167,7 +167,7 @@ export default function DashboardPage({
 
           {currentView === "analytics" && <AnalyticsView />}
 
-          {currentView === "budgeting" && <BudgetingView />}
+          {currentView === "budgeting" && <AIAssistant />}
         </main>
       </div>
     </div>
