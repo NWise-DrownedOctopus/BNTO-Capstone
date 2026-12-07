@@ -10,6 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -28,14 +29,24 @@ class BankingRepositoryTest {
     @Autowired
     private TransactionRepository transactionRepository;
 
+    private User buildUser(String email, String mobileNumber) {
+            return new User(
+                "Jane",
+                "Doe",
+                LocalDate.of(1990, 5, 15),
+                mobileNumber,
+                "123 Main St, Kansas City, MO",
+                email,
+                "hashedPassword");
+    }
+
     @Test
     void userAccountAndTransactionRelationshipsWork() {
+        
 
         // Create user
-        User user = new User(
-                "banking-test@bnto.com",
-                "hashedPassword"
-        );
+        User user = userRepository.save(
+                buildUser("banking-test@bnto.com", "555-0200"));
 
         userRepository.save(user);
 
@@ -99,10 +110,7 @@ class BankingRepositoryTest {
         void transactionsAreFilteredToLast30Days() {
 
         // Arrange: create a test user
-        User user = new User(
-                "date-filter-test@bnto.com",
-                "hashedPassword"
-        );
+        User user = buildUser("date-filter-test@bnto.com", "555-0201");
 
         userRepository.save(user);
 
