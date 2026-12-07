@@ -8,7 +8,7 @@ import RecentTransactions from "./RecentTransactions";
 
 type AccountsViewProps = {
   accounts: Account[];
-  transactions: Transaction[];
+  //transactions: Transaction[];
   isLoading: boolean;
   error: string | null;
   onRetry: () => void;
@@ -16,7 +16,7 @@ type AccountsViewProps = {
 
 export default function AccountView({
   accounts,
-  transactions,
+  //transactions,
   isLoading,
   error,
   onRetry,
@@ -87,12 +87,7 @@ export default function AccountView({
         )}
       </section>
 
-      {!isLoading && !error && (
-        <RecentTransactions
-          transactions={transactions}
-          isDemoData
-        />
-      )}
+      
     </div>
   );
 }

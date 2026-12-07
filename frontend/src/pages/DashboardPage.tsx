@@ -21,7 +21,7 @@ type DashboardPageProps = {
   userName?: string;
 };
 
-const DEMO_TRANSACTIONS: Transaction[] = [
+/*const DEMO_TRANSACTIONS: Transaction[] = [
   {
     merchant: "Whole Foods Market",
     category: "Groceries",
@@ -50,7 +50,7 @@ const DEMO_TRANSACTIONS: Transaction[] = [
     amount: -42.0,
     initials: "MT",
   },
-];
+];*/
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof Error && error.message.trim()) {
@@ -119,8 +119,7 @@ export default function DashboardPage({
         onSignOut={handleSignOut}
       />
 
-      <div className="mx-auto grid max-w-screen-2xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8 lg:px-8 lg:py-8">
-        <DashboardSidebar
+<div className="mx-auto grid max-w-screen-2xl grid-cols-1 items-start gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8 lg:px-8 lg:py-8">        <DashboardSidebar
           currentView={currentView}
           onViewChange={setCurrentView}
         />
@@ -157,7 +156,7 @@ export default function DashboardPage({
 
               <AccountsView
                 accounts={accounts}
-                transactions={DEMO_TRANSACTIONS}
+                //transactions={[]}
                 isLoading={isLoading}
                 error={error}
                 onRetry={() => void loadAccounts()}

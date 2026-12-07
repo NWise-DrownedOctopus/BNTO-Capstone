@@ -211,10 +211,7 @@ export default function SignInPage({
               />
             </div>
 
-            <p className="text-sm text-slate-500">
-              Need to reset your password? Password recovery is not available
-              yet.
-            </p>
+         
 
             <FormButton
               type="submit"

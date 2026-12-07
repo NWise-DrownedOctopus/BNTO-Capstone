@@ -35,7 +35,7 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
       </svg>
     ),
   },
-  {
+  /*{
     id: "analytics",
     label: "Analytics",
     description: "Explore spending patterns",
@@ -55,7 +55,7 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
         <rect x="19" y="4" width="2" height="12" rx="0.5" />
       </svg>
     ),
-  },
+  },*/
   {
     id: "budgeting",
     label: "Budgeting",
