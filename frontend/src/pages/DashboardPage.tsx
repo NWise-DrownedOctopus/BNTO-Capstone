@@ -21,7 +21,7 @@ type DashboardPageProps = {
   userName?: string;
 };
 
-/*const DEMO_TRANSACTIONS: Transaction[] = [
+const DEMO_TRANSACTIONS: Transaction[] = [
   {
     merchant: "Whole Foods Market",
     category: "Groceries",
@@ -50,7 +50,7 @@ type DashboardPageProps = {
     amount: -42.0,
     initials: "MT",
   },
-];*/
+];
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof Error && error.message.trim()) {
@@ -110,7 +110,7 @@ export default function DashboardPage({
     year: "numeric",
   }).format(today);
 
-  const firstName = userName.trim().split(/\s+/)[0] || "there";
+  //const firstName = userName.trim().split(/\s+/)[0] || "there";
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-950">
@@ -146,7 +146,7 @@ export default function DashboardPage({
                   id="dashboard-welcome-heading"
                   className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl"
                 >
-                  Welcome, {firstName}
+                  Welcome to BNTO Bank.
                 </h1>
 
                 <p className="mt-2 text-slate-600">
@@ -156,7 +156,7 @@ export default function DashboardPage({
 
               <AccountsView
                 accounts={accounts}
-                //transactions={[]}
+                transactions={DEMO_TRANSACTIONS}
                 isLoading={isLoading}
                 error={error}
                 onRetry={() => void loadAccounts()}
