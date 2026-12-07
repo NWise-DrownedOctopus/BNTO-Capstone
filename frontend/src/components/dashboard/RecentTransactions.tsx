@@ -98,12 +98,7 @@ export default function RecentTransactions({
           Review your latest account activity.
         </p>
 
-        {isDemoData && (
-          <p className="mt-2 text-sm font-medium text-amber-800" role="note">
-            Demonstration data — these transactions are examples, not actual
-            account activity.
-          </p>
-        )}
+        
       </header>
 
       {transactions.length === 0 ? (
