@@ -140,7 +140,6 @@ public class BudgetService {
                 Your goal is to provide practical, responsible financial suggestions.
 
                 Important rules:
-                Important rules:
                     - The financial totals and category amounts below were calculated by BNTO and are authoritative.
                     - Do not change or recalculate the supplied totals.
                     - Use the actual spending categories and amounts when making recommendations.
@@ -173,7 +172,17 @@ public class BudgetService {
                     2. Explain why the recommendation is relevant to this user's spending.
                     3. Give a concrete action the user could take.
 
-                    Do not repeat the same advice in multiple recommendations.
+                    Output formatting requirements:
+                    - Return exactly three numbered recommendations.
+                    - Write each recommendation as one short paragraph.
+                    - Separate each recommendation with a blank line.
+                    - Use plain text only.
+                    - Do not use Markdown, asterisks, headings, or bullet points.
+                    - Do not include an introduction or conclusion.
+                    - Do not include calculations or percentages that were not supplied.
+                    - Do not repeat the same advice in multiple recommendations.
+
+                    Begin immediately with recommendation 1.
                 """.formatted(
                 totalIncome,
                 totalExpenses,
