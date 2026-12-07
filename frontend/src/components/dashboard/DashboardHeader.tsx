@@ -34,15 +34,6 @@ export default function DashboardHeader({
           <BankLogo size="medium" />
 
           <div className="flex items-center gap-3 sm:gap-5">
-            <div className="hidden text-right sm:block">
-              <p className="text-xs text-slate-500">
-                Welcome back,
-              </p>
-
-              <p className="max-w-48 truncate text-sm font-semibold text-slate-900">
-                {displayName}
-              </p>
-            </div>
 
             <div
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-800"
